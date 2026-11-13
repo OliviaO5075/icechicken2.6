@@ -418,8 +418,11 @@ void motion_chaining() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait();
 
   sixbar.move(-127);
   sixbar1.move(-127);
@@ -428,11 +431,8 @@ void motion_chaining() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(12_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(10_deg, TURN_SPEED);
-  chassis.pid_wait();
 
   sixbar.move(127);
   sixbar1.move(127);
@@ -441,34 +441,42 @@ void motion_chaining() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(-4_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-2_in, DRIVE_SPEED);
   chassis.pid_wait();
   pros::delay(50);
 
   claw.set(true);
   pros::delay(500);
 
-  chassis.pid_drive_set(-9_in, DRIVE_SPEED);
+  // get wall stack
+  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(56_deg, TURN_SPEED);
+  chassis.pid_turn_set(174_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(4_in, DRIVE_SPEED);
+  chassis.pid_drive_set(5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(125_deg, TURN_SPEED);
+  chassis.pid_turn_set(118_deg, 90);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(6_in, DRIVE_SPEED);
+  chassis.pid_drive_set(12_in, 50);
   chassis.pid_wait_quick_chain();
 
-  // chassis.pid_turn_set(132_deg, TURN_SPEED);
-  // chassis.pid_wait();
+  chassis.pid_turn_set(140_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(4_in, 50);
+  chassis.pid_wait_quick_chain();
 
   claw.set(false);
   pros::delay(500);
 
+  chassis.pid_turn_set(148_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  // back out to score
   chassis.pid_drive_set(-1.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
@@ -488,10 +496,11 @@ void motion_chaining() {
   chassis.pid_drive_set(-20_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(58_deg, TURN_SPEED);
+  // align with goal for scoring wall stack
+  chassis.pid_turn_set(73_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(8_in, DRIVE_SPEED);
+  chassis.pid_drive_set(18_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
