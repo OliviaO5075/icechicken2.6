@@ -58,8 +58,8 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-    {"new auto strat (left)", motion_chaining},
-      {"new auto strat (right)", combining_movements},
+    {"new auto strat (right)", combining_movements},
+      {"new auto strat (left)", motion_chaining},
       {"left side", drive_example}, 
       {"right side.", turn_example},  
       {"left side with park for skills", drive_and_turn},

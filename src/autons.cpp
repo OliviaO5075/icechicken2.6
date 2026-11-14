@@ -418,7 +418,7 @@ void motion_chaining() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(9_in, DRIVE_SPEED);
+  chassis.pid_drive_set(12_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(90_deg, TURN_SPEED);
@@ -524,8 +524,11 @@ void combining_movements() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(10.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
 
   sixbar.move(-127);
   sixbar1.move(-127);
@@ -534,11 +537,8 @@ void combining_movements() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(11.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(-13_deg, TURN_SPEED);
-  chassis.pid_wait();
 
   sixbar.move(127);
   sixbar1.move(127);
@@ -547,33 +547,48 @@ void combining_movements() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(-5.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-2_in, DRIVE_SPEED);
   chassis.pid_wait();
   pros::delay(50);
 
   claw.set(true);
   pros::delay(500);
 
-  chassis.pid_drive_set(-9_in, DRIVE_SPEED);
+  // get wall stack
+  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-68_deg, TURN_SPEED);
+  chassis.pid_turn_set(-154_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(1.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(4_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-134_deg, TURN_SPEED);
+  chassis.pid_turn_set(-116_deg, 90);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(11_in, 50);
   chassis.pid_wait_quick_chain();
 
+  chassis.pid_turn_set(-156_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(4_in, 50);
+  chassis.pid_wait_quick_chain();
+
+  pros::delay(500);
   claw.set(false);
   pros::delay(500);
 
-  chassis.pid_drive_set(-3_in, DRIVE_SPEED);
+  chassis.pid_turn_set(-158_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  // back out to score
+  chassis.pid_drive_set(-1.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(-127_deg, TURN_SPEED);
+  chassis.pid_wait();
 
   sixbar.move(-127);
   sixbar1.move(-127);
@@ -585,15 +600,15 @@ void combining_movements() {
   chassis.pid_turn_set(-95_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-15_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-20_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-54_deg, TURN_SPEED);
+  // align with goal for scoring wall stack
+  chassis.pid_turn_set(-73_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(8_in, DRIVE_SPEED);
+  chassis.pid_drive_set(20_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
-  pros::delay(500);
 
   sixbar.move(127);
   sixbar1.move(127);
