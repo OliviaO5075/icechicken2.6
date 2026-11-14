@@ -418,7 +418,7 @@ void motion_chaining() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED);
+  chassis.pid_drive_set(10_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(90_deg, TURN_SPEED);
@@ -458,13 +458,13 @@ void motion_chaining() {
   chassis.pid_drive_set(5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(118_deg, 90);
+  chassis.pid_turn_set(115_deg, 90);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(12_in, 50);
+  chassis.pid_drive_set(13.5_in, 50);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(140_deg, TURN_SPEED);
+  chassis.pid_turn_set(155_deg, TURN_SPEED);
   chassis.pid_wait();
 
   chassis.pid_drive_set(4_in, 50);
@@ -473,7 +473,7 @@ void motion_chaining() {
   claw.set(false);
   pros::delay(500);
 
-  chassis.pid_turn_set(148_deg, TURN_SPEED);
+  chassis.pid_turn_set(157_deg, TURN_SPEED);
   chassis.pid_wait();
 
   // back out to score
@@ -500,7 +500,7 @@ void motion_chaining() {
   chassis.pid_turn_set(73_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(18_in, DRIVE_SPEED);
+  chassis.pid_drive_set(18.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
@@ -514,6 +514,23 @@ void motion_chaining() {
   pros::delay(500);
 
   chassis.pid_drive_set(-11_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(-180_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(12.5_in, 110);
+  chassis.pid_wait_quick_chain();
+  pros::delay(500);
+
+  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  chassis.pid_drive_set(14_in, 110);
+  chassis.pid_wait_quick_chain();
+  pros::delay(500);
+
+  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 }
 
@@ -621,6 +638,23 @@ void combining_movements() {
   pros::delay(500);
 
   chassis.pid_drive_set(-11_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(-180_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(12.5_in, 110);
+  chassis.pid_wait_quick_chain();
+  pros::delay(500);
+
+  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  chassis.pid_drive_set(14_in, 110);
+  chassis.pid_wait_quick_chain();
+  pros::delay(500);
+
+  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 }
 
