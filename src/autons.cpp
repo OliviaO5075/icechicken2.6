@@ -418,7 +418,7 @@ void motion_chaining() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(10_in, DRIVE_SPEED);
+  chassis.pid_drive_set(9.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(90_deg, TURN_SPEED);
@@ -431,7 +431,7 @@ void motion_chaining() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED);
+  chassis.pid_drive_set(19_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
@@ -461,7 +461,7 @@ void motion_chaining() {
   chassis.pid_turn_set(115_deg, 90);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(13.5_in, 50);
+  chassis.pid_drive_set(14.2_in, 50);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(155_deg, TURN_SPEED);
@@ -500,7 +500,7 @@ void motion_chaining() {
   chassis.pid_turn_set(73_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(18.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(19_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);

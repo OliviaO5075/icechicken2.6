@@ -266,6 +266,19 @@ if (master.get_digital(DIGITAL_L1)) {
       sixbar1.move(0);
     }
 
+
+if (master.get_digital(DIGITAL_DOWN)) {
+      intake.move(-80);
+      intake1.move(-80);
+    } else if (master.get_digital(DIGITAL_B)) {
+      intake.move(80);
+      intake1.move(80);
+    } else {
+      intake.move(0);
+      intake1.move(0);
+    }
+
+
     if (master.get_digital_new_press(DIGITAL_R1)) {
       claw.set(!claw.get());
     }
