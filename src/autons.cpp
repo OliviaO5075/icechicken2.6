@@ -441,7 +441,7 @@ void motion_chaining() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(-2_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-3.25_in, DRIVE_SPEED);
   chassis.pid_wait();
   pros::delay(50);
 
@@ -449,35 +449,29 @@ void motion_chaining() {
   pros::delay(500);
 
   // get wall stack
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-10_in, DRIVE_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(174_deg, TURN_SPEED);
+  chassis.pid_turn_set(141_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(18.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(115_deg, 90);
+  chassis.pid_turn_set(149_deg, 50);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(14.2_in, 50);
-  chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(155_deg, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(4_in, 50);
+  chassis.pid_drive_set(3.5_in, 50);
   chassis.pid_wait_quick_chain();
 
   claw.set(false);
   pros::delay(500);
 
-  chassis.pid_turn_set(157_deg, TURN_SPEED);
+  chassis.pid_turn_set(153_deg, 50);
   chassis.pid_wait();
 
   // back out to score
-  chassis.pid_drive_set(-1.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-0.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(127_deg, TURN_SPEED);
@@ -497,15 +491,15 @@ void motion_chaining() {
   chassis.pid_wait_quick_chain();
 
   // align with goal for scoring wall stack
-  chassis.pid_turn_set(73_deg, TURN_SPEED);
+  chassis.pid_turn_set(71_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(19_in, DRIVE_SPEED);
+  chassis.pid_drive_set(19.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
   sixbar1.move(127);
-  pros::delay(600);
+  pros::delay(550);
   sixbar.move(0);
   sixbar1.move(0);
   pros::delay(50);
@@ -513,25 +507,39 @@ void motion_chaining() {
   claw.set(true);
   pros::delay(500);
 
-  chassis.pid_drive_set(-11_in, DRIVE_SPEED);
+
+  //change toggles
+  chassis.pid_drive_set(-19_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-180_deg, TURN_SPEED);
+  chassis.pid_turn_set(43_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(12.5_in, 110);
+  chassis.pid_drive_set(-9_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
-  pros::delay(500);
 
-  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
-  chassis.pid_wait_quick_chain();
-  
-  chassis.pid_drive_set(14_in, 110);
-  chassis.pid_wait_quick_chain();
-  pros::delay(500);
+  chassis.pid_turn_set(85_deg, TURN_SPEED);
+  chassis.pid_wait();
 
-  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-4_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(98_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(6_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  intake.move(-80);
+  intake1.move(-80);
+  pros::delay(750);
+  intake.move(0);
+  intake1.move(0);
+  pros::delay(5);
+
+  chassis.pid_turn_set(104_deg, TURN_SPEED);
+  chassis.pid_wait();
+
 }
 
 ///
@@ -541,7 +549,7 @@ void combining_movements() {
   sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
   sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_drive_set(10.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(12_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
@@ -554,7 +562,7 @@ void combining_movements() {
   sixbar1.move(0);
   pros::delay(250);
 
-  chassis.pid_drive_set(11.5_in, DRIVE_SPEED);
+  chassis.pid_drive_set(12.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
@@ -572,32 +580,26 @@ void combining_movements() {
   pros::delay(500);
 
   // get wall stack
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-9_in, DRIVE_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-154_deg, TURN_SPEED);
+  chassis.pid_turn_set(-139_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(4_in, DRIVE_SPEED);
+  chassis.pid_drive_set(18.5_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-116_deg, 90);
+  chassis.pid_turn_set(-149_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(11_in, 50);
-  chassis.pid_wait_quick_chain();
-
-  chassis.pid_turn_set(-156_deg, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(4_in, 50);
+  chassis.pid_drive_set(3_in, 50);
   chassis.pid_wait_quick_chain();
 
   pros::delay(500);
   claw.set(false);
   pros::delay(500);
 
-  chassis.pid_turn_set(-158_deg, TURN_SPEED);
+  chassis.pid_turn_set(-153_deg, TURN_SPEED);
   chassis.pid_wait();
 
   // back out to score
@@ -621,10 +623,10 @@ void combining_movements() {
   chassis.pid_wait_quick_chain();
 
   // align with goal for scoring wall stack
-  chassis.pid_turn_set(-73_deg, TURN_SPEED);
+  chassis.pid_turn_set(-70_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(20_in, DRIVE_SPEED);
+  chassis.pid_drive_set(23_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
   sixbar.move(127);
@@ -637,25 +639,25 @@ void combining_movements() {
   claw.set(true);
   pros::delay(500);
 
-  chassis.pid_drive_set(-11_in, DRIVE_SPEED);
+  // change toggle
+  chassis.pid_drive_set(-34_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-180_deg, TURN_SPEED);
+  chassis.pid_turn_set(-106_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(12.5_in, 110);
+  chassis.pid_drive_set(2_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
-  pros::delay(500);
 
-  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
-  chassis.pid_wait_quick_chain();
-  
-  chassis.pid_drive_set(14_in, 110);
-  chassis.pid_wait_quick_chain();
-  pros::delay(500);
+  intake.move(-80);
+  intake1.move(-80);
+  pros::delay(750);
+  intake.move(0);
+  intake1.move(0);
+  pros::delay(5);
 
-  chassis.pid_drive_set(-13_in, DRIVE_SPEED);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-62_deg, TURN_SPEED);
+  chassis.pid_wait();
 }
 
 ///
@@ -700,18 +702,346 @@ void interfered_example() {
 // Odom Drive PID
 ///
 void odom_drive_example() {
-  // This works the same as pid_drive_set, but it uses odom instead!
-  // You can replace pid_drive_set with pid_odom_set and your robot will
-  // have better error correction.
+  sixbar.set_brake_mode(MOTOR_BRAKE_HOLD);
+  sixbar1.set_brake_mode(MOTOR_BRAKE_HOLD); 
 
-  chassis.pid_odom_set(24_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(88_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_odom_set(-12_in, DRIVE_SPEED);
+  sixbar.move(-127);
+  sixbar1.move(-127);
+  pros::delay(250);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(250);
+
+  chassis.pid_drive_set(19_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(250);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(250);
+
+  chassis.pid_drive_set(-3.2_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  pros::delay(50);
+
+  claw.set(true);
+  pros::delay(500);
+
+  // back off allaince goal and go to the loader for a stack
+  chassis.pid_drive_set(-6_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(49_deg, TURN_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(29_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(132_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_odom_set(-12_in, DRIVE_SPEED);
+  chassis.pid_drive_set(59_in, DRIVE_SPEED);
   chassis.pid_wait();
+
+  chassis.pid_turn_set(183_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(12_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  claw.set(false);
+  pros::delay(500);
+
+  // score first stack from loader in allaince goal
+  chassis.pid_drive_set(-16_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(-127);
+  sixbar1.move(-127);
+  pros::delay(550);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(270_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(38_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  pros::delay(250);
+  chassis.pid_drive_set(3_in, 50);
+  chassis.pid_wait();
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(550);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  claw.set(true);
+  pros::delay(500);
+
+  // back off of the goal get second stack from loader
+  chassis.pid_drive_set(-39_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(178_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  claw.set(false);
+  pros::delay(500);
+
+  // score second stack from loader in allaince goal
+  chassis.pid_drive_set(-18_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(-127);
+  sixbar1.move(-127);
+  pros::delay(700);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(270_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(46_in, 90);
+  chassis.pid_wait();
+  pros::delay(250);
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(400);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  claw.set(true);
+  pros::delay(500);
+
+  // back off of the goal get third stack from loader
+  chassis.pid_drive_set(-42_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(250);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(178_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  claw.set(false);
+  pros::delay(500);
+
+  // score third stack from loader in allaince goal
+  chassis.pid_drive_set(-16_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(-127);
+  sixbar1.move(-127);
+  pros::delay(950);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(270_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(46_in, 90);
+  chassis.pid_wait();
+  pros::delay(250);
+
+  chassis.pid_drive_set(42_in, 50);
+  chassis.pid_wait();
+  pros::delay(250);
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(200);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  claw.set(true);
+  pros::delay(500);
+
+  // back off of the goal get fourth stack from loader
+  chassis.pid_drive_set(-42_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(600);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(178_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(21_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  claw.set(false);
+  pros::delay(500);
+
+  // score fourth stack from loader in allaince goal
+  chassis.pid_drive_set(-20_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+  sixbar.move(-127);
+  sixbar1.move(-127);
+  pros::delay(1250);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(270_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(46_in, 90);
+  chassis.pid_wait();
+  pros::delay(250);
+
+  chassis.pid_drive_set(42_in, 50);
+  chassis.pid_wait();
+  pros::delay(250);
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(325);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  claw.set(true);
+  pros::delay(500);
+
+  // // back off of the goal get fifth stack from loader
+  // chassis.pid_drive_set(-42_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+
+  // sixbar.move(127);
+  // sixbar1.move(127);
+  // pros::delay(700);
+  // sixbar.move(0);
+  // sixbar1.move(0);
+  // pros::delay(50);
+
+  // chassis.pid_turn_set(178_deg, TURN_SPEED);
+  // chassis.pid_wait();
+
+  // chassis.pid_drive_set(21_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+
+  // claw.set(false);
+  // pros::delay(250);
+
+  // // score fifth stack from loader in allaince goal
+  // chassis.pid_drive_set(-23_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+
+  // sixbar.move(-127);
+  // sixbar1.move(-127);
+  // pros::delay(1500);
+  // sixbar.move(0);
+  // sixbar1.move(0);
+  // pros::delay(50);
+
+  // chassis.pid_turn_set(270_deg, TURN_SPEED);
+  // chassis.pid_wait();
+
+  // chassis.pid_drive_set(32_in, 50);
+  // chassis.pid_wait();
+  // pros::delay(250);
+
+  // chassis.pid_drive_set(6_in, 25);
+  // chassis.pid_wait();
+  // pros::delay(250);
+
+  // chassis.pid_turn_set(275_deg, TURN_SPEED);
+  // chassis.pid_wait();
+
+  // sixbar.move(-127);
+  // sixbar1.move(-127);
+  // pros::delay(100);
+  // sixbar.move(0);
+  // sixbar1.move(0);
+  // pros::delay(50);
+
+  // sixbar.move(127);
+  // sixbar1.move(127);
+  // pros::delay(200);
+  // sixbar.move(0);
+  // sixbar1.move(0);
+  // pros::delay(50);
+
+  // claw.set(true);
+  // pros::delay(500); // removed the part of adding fifth stack because it was not worth the risk of losing points, being inconsistant, and taking too long to score, being outside of the 60 seconds
+
+  //back off to change toggle
+  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  sixbar.move(127);
+  sixbar1.move(127);
+  pros::delay(900);
+  sixbar.move(0);
+  sixbar1.move(0);
+  pros::delay(50);
+
+  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-21_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(76_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-25_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(83_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-6_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_turn_set(92_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  intake.move(-80);
+  intake1.move(-80);
+  pros::delay(750);
+  intake.move(0);
+  intake1.move(0);
+  pros::delay(5);
+
+  // back off toggle and turn to center goal to park
+  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(60_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
 }
 
 ///

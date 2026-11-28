@@ -7,7 +7,7 @@ extern Drive chassis;
 
 // Your motors, sensors, etc. should go here.  Below are examples
 
-inline pros::Motor intake(-4);
+inline pros::Motor intake(-5);
 inline pros::Motor intake1(6);
 inline pros::Motor sixbar(12);
 inline pros::Motor sixbar1(-19);
