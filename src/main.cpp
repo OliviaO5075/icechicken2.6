@@ -57,12 +57,11 @@ void initialize() {
   // chassis.opcontrol_curve_buttons_right_set(pros::E_CONTROLLER_DIGITAL_Y, pros::E_CONTROLLER_DIGITAL_A);
 
   // Autonomous Selector using LLEMU
-  ez::as::auton_selector.autons_add({
-    {"full skills strat (right)", combining_movements},
+  ez::as::auton_selector.autons_add({ 
+    {"new auto strat (right)", combining_movements},
       {"new auto strat (left)", motion_chaining},
-      {"right side.", turn_example}, 
-       {"full skills strat (left)", odom_drive_example}, 
-      {"no auto", wait_until_change_speed},q\6
+      {"full skills strat (left)", odom_drive_example}, 
+      {"no auto", wait_until_change_speed},
       {"park ONLYauto", swing_example},
   });
 
